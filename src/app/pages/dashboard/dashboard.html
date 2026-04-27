@@ -1,0 +1,95 @@
+<div class="dashboard-header">
+  <h1>Dashboard</h1>
+  <span class="sync-badge" [class.syncing]="syncStatus() === 'syncing'">
+    {{ syncStatus() === 'syncing' ? '⏳ Syncing...' : '✅ Synced' }}
+  </span>
+</div>
+
+<!-- Budget Alerts -->
+<div *ngIf="budgetAlerts().length > 0" class="alerts-section">
+  <div *ngFor="let alert of budgetAlerts()" class="alert alert-danger">
+    ⚠️ Budget exceeded for <strong>{{ alert.category }}</strong>!
+    Spent: ₹{{ alert.spent | number }} / Limit: ₹{{ alert.limit | number }}
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="grid-3">
+  <div class="card summary-card income">
+    <div class="card-title">Total Income</div>
+    <div class="amount">₹{{ totalIncome() | number }}</div>
+  </div>
+  <div class="card summary-card expense">
+    <div class="card-title">Total Expense</div>
+    <div class="amount">₹{{ totalExpense() | number }}</div>
+  </div>
+  <div class="card summary-card balance">
+    <div class="card-title">Net Balance</div>
+    <div class="amount">₹{{ balance() | number }}</div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="grid-2">
+  <div class="card">
+    <canvas baseChart
+      [data]="categoryChartData()"
+      [options]="doughnutOptions"
+      [type]="'doughnut'">
+    </canvas>
+  </div>
+  <div class="card">
+    <canvas baseChart
+      [data]="monthlyChartData()"
+      [options]="barOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+</div>
+
+<div class="card">
+  <canvas baseChart
+    [data]="trendChartData()"
+    [options]="lineOptions"
+    [type]="'line'">
+  </canvas>
+</div>
+
+<!-- Recent Transactions -->
+<div class="card">
+  <div class="card-title">Recent Transactions</div>
+  <table class="data-table" *ngIf="transactions().length > 0; else noData">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of transactions().slice(-5).reverse()">
+        <td>{{ tx.date }}</td>
+        <td>{{ tx.title }}</td>
+        <td>{{ tx.category }}</td>
+        <td [class.income-badge]="tx.type === 'income'" [class.expense-badge]="tx.type === 'expense'">
+          {{ tx.type | titlecase }}
+        </td>
+        <td [class.income-text]="tx.type === 'income'" [class.expense-text]="tx.type === 'expense'">
+          {{ tx.type === 'income' ? '+' : '-' }}₹{{ tx.amount | number }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noData>
+    <p class="empty-state">No transactions yet. <a routerLink="/transactions/add">Add one now</a>.</p>
+  </ng-template>
+</div>
+
+<!-- All Transactions -->
+<div class="card">
+  <div class="card-title">All Transactions</div>
+  <app-transaction-list />
+</div>
+

@@ -1,0 +1,63 @@
+<div class="form-container">
+  <h1>{{ pageTitle }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card transaction-form">
+
+    <div class="form-group">
+      <label for="type">Transaction Type</label>
+      <select id="type" formControlName="type" class="form-control">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input id="title" type="text" placeholder="e.g. Grocery Shopping" formControlName="title" class="form-control">
+      <div *ngIf="form.controls.title.touched && form.controls.title.invalid" class="error-text">
+        <span *ngIf="form.controls.title.errors?.['required']">Title is required</span>
+        <span *ngIf="form.controls.title.errors?.['minlength']">Title must be at least 2 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Amount (₹)</label>
+      <input id="amount" type="number" placeholder="0.00" formControlName="amount" class="form-control">
+      <div *ngIf="form.controls.amount.touched && form.controls.amount.invalid" class="error-text">
+        <span *ngIf="form.controls.amount.errors?.['required']">Amount is required</span>
+        <span *ngIf="form.controls.amount.errors?.['negative']">Amount cannot be negative</span>
+        <span *ngIf="form.controls.amount.errors?.['notNumber']">Invalid number</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" formControlName="category" class="form-control">
+        <option value="" disabled>Select a category</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div *ngIf="form.controls.category.touched && form.controls.category.invalid" class="error-text">
+        Please select a category
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input id="date" type="date" formControlName="date" class="form-control">
+      <div *ngIf="form.controls.date.touched && form.controls.date.invalid" class="error-text">
+        Date is required
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Update Transaction' : 'Add Transaction' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</div>
+

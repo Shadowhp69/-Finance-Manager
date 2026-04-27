@@ -1,0 +1,89 @@
+<h1>Monthly Reports</h1>
+
+<!-- Summary Cards -->
+<div class="grid-3">
+  <div class="card summary-card income">
+    <div class="card-title">Total Income</div>
+    <div class="amount">₹{{ totalIncome() | number }}</div>
+  </div>
+  <div class="card summary-card expense">
+    <div class="card-title">Total Expense</div>
+    <div class="amount">₹{{ totalExpense() | number }}</div>
+  </div>
+  <div class="card summary-card balance">
+    <div class="card-title">Net Balance</div>
+    <div class="amount">₹{{ balance() | number }}</div>
+  </div>
+</div>
+
+<!-- Savings Chart -->
+<div class="card" *ngIf="monthlyReports().length > 0">
+  <canvas baseChart
+    [data]="savingsChartData()"
+    [options]="barOptions"
+    [type]="'bar'">
+  </canvas>
+</div>
+
+<!-- Monthly Breakdown Table -->
+<div class="card">
+  <div class="card-title">Monthly Breakdown</div>
+  <table class="data-table" *ngIf="monthlyReports().length > 0; else noMonthlyData">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Income</th>
+        <th>Expense</th>
+        <th>Savings</th>
+        <th>Transactions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let report of monthlyReports()">
+        <td>{{ report.month }}</td>
+        <td class="income-text">₹{{ report.income | number }}</td>
+        <td class="expense-text">₹{{ report.expense | number }}</td>
+        <td [class.income-text]="report.savings >= 0" [class.expense-text]="report.savings < 0">
+          ₹{{ report.savings | number }}
+        </td>
+        <td>{{ report.count }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noMonthlyData>
+    <p class="empty-state">No data available for monthly reports.</p>
+  </ng-template>
+</div>
+
+<!-- Category Breakdown Table -->
+<div class="card">
+  <div class="card-title">Category Breakdown</div>
+  <table class="data-table" *ngIf="categoryBreakdown().length > 0; else noCategoryData">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Total Amount</th>
+        <th>Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of categoryBreakdown()">
+        <td>{{ item.category }}</td>
+        <td>
+          <span [class.income-badge]="item.type === 'income'" [class.expense-badge]="item.type === 'expense'">
+            {{ item.type | titlecase }}
+          </span>
+        </td>
+        <td [class.income-text]="item.type === 'income'" [class.expense-text]="item.type === 'expense'">
+          ₹{{ item.amount | number }}
+        </td>
+        <td>{{ item.count }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noCategoryData>
+    <p class="empty-state">No data available for category breakdown.</p>
+  </ng-template>
+</div>
+

@@ -1,0 +1,89 @@
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #1a237e;
+}
+
+.sync-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sync-badge.syncing {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.alerts-section {
+  margin-bottom: 1rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table th {
+  font-weight: 600;
+  color: #555;
+  background: #f5f5f5;
+}
+
+.income-badge {
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.expense-badge {
+  color: #c62828;
+  background: #ffebee;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.income-text {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.expense-text {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  color: #777;
+  padding: 2rem;
+}
+
+.empty-state a {
+  color: #3949ab;
+  text-decoration: none;
+  font-weight: 500;
+}
+

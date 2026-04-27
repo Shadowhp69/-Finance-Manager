@@ -1,0 +1,26 @@
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-container h1 {
+  color: #1a237e;
+  margin-bottom: 1.5rem;
+}
+
+.transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+

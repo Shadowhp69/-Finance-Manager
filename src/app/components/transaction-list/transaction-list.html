@@ -1,0 +1,53 @@
+<div class="transaction-list-container">
+  <div class="filters-bar card">
+    <div class="filter-group">
+      <label>Type</label>
+      <select (change)="filterType.set($any($event.target).value)" class="form-control" aria-label="Filter by type">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Category</label>
+      <select (change)="filterCategory.set($any($event.target).value)" class="form-control" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of allCategories()" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Month</label>
+      <input type="month" (change)="filterMonth.set($any($event.target).value)" class="form-control" aria-label="Filter by month">
+    </div>
+
+    <div class="filter-group">
+      <label>Sort By</label>
+      <div class="sort-controls">
+        <select (change)="sortBy.set($any($event.target).value)" class="form-control" aria-label="Sort by">
+          <option value="date">Date</option>
+          <option value="amount">Amount</option>
+        </select>
+        <button (click)="toggleSortOrder()" class="btn btn-secondary sort-btn">
+          {{ sortOrder() === 'asc' ? '⬆️' : '⬇️' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredTransactions().length > 0; else empty">
+    <app-transaction-item
+      *ngFor="let tx of filteredTransactions()"
+      [transaction]="tx"
+      (delete)="deleteTransaction($event)">
+    </app-transaction-item>
+  </div>
+
+  <ng-template #empty>
+    <div class="card empty-state">
+      <p>No transactions found matching your filters.</p>
+    </div>
+  </ng-template>
+</div>
+

@@ -1,0 +1,44 @@
+.transaction-list-container {
+  margin-top: 1rem;
+}
+
+.filters-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 0.3rem;
+}
+
+.sort-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sort-controls .form-control {
+  flex: 1;
+}
+
+.sort-btn {
+  padding: 0.6rem;
+  min-width: 44px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #777;
+  padding: 2rem;
+}
+

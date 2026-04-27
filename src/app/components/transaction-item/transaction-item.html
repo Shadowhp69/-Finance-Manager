@@ -1,0 +1,17 @@
+<div class="transaction-card" [appHighlight]="transaction.amount" [transactionType]="transaction.type">
+  <div class="transaction-info">
+    <div class="transaction-title">{{ transaction.title }}</div>
+    <div class="transaction-meta">
+      <span class="category-badge">{{ transaction.category }}</span>
+      <span class="date">{{ transaction.date }}</span>
+    </div>
+  </div>
+  <div class="transaction-amount" [class.income]="transaction.type === 'income'" [class.expense]="transaction.type === 'expense'">
+    {{ transaction.type === 'income' ? '+' : '-' }}₹{{ transaction.amount | number }}
+  </div>
+  <div class="transaction-actions">
+    <a [routerLink]="['/transactions/edit', transaction.id]" class="btn-edit">✏️</a>
+    <button (click)="onDelete()" class="btn-delete">🗑️</button>
+  </div>
+</div>
+
